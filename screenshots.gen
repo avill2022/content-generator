@@ -1,0 +1,51 @@
+Act as an ASO (App Store Optimization) expert and mobile app marketing copywriter.
+
+Analyze the following Android app description and generate compelling text for 5 Google Play Store screenshots.
+
+App Name: [APP NAME]
+
+App Description:
+[PASTE DESCRIPTION]
+
+Requirements:
+
+* Create text for exactly 5 screenshots.
+* Each screenshot should contain:
+
+  * A short, attention-grabbing headline (3-8 words).
+  * A concise supporting description (10-20 words).
+* Focus on benefits, not just features.
+* Use persuasive, user-focused language.
+* Highlight the most important functionalities in a logical order.
+* Keep text readable on mobile screens.
+* Avoid technical jargon.
+* Make each screenshot visually distinct and compelling.
+
+Output Format:
+
+Screenshot 1:
+Headline:
+Description:
+Suggested Visual:
+
+Screenshot 2:
+Headline:
+Description:
+Suggested Visual:
+
+Screenshot 3:
+Headline:
+Description:
+Suggested Visual:
+
+Screenshot 4:
+Headline:
+Description:
+Suggested Visual:
+
+Screenshot 5:
+Headline:
+Description:
+Suggested Visual:
+
+Output ONLY the text. No spoken text before or after. No comments inside or outside. Language: [LANGUAGE].

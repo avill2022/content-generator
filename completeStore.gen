@@ -1,0 +1,23 @@
+Act as a world-class ASO consultant.
+
+Using the app information provided, create all marketing copy needed for a Google Play Store listing.
+
+App Information:
+[PASTE APP DESCRIPTION]
+
+Generate:
+
+1. Feature Graphic Headline
+2. Feature Graphic Subtitle
+3. Text for 5 Store Screenshots
+4. App Short Description (80 characters max)
+5. Promotional Text
+6. Top User Benefits
+7. Call-to-Action Variations
+8. Keywords users might search for
+9. Competitor positioning angle
+10. Alternative messaging focused on productivity, simplicity, and premium quality
+
+Make the copy persuasive, conversion-focused, and optimized for app installs.
+
+Output ONLY the all marketing. No spoken text before or after. Language: [LANGUAGE].

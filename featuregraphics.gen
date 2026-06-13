@@ -1,0 +1,41 @@
+Act as a senior mobile app marketing specialist.
+
+Based on the app information below, create text for a Google Play Feature Graphic.
+
+App Name: [APP NAME]
+
+Description:
+[APP DESCRIPTION]
+
+Requirements:
+
+* Generate 10 short headline options.
+* Maximum 6 words per headline.
+* Highlight the app's main value proposition.
+* Be clear, memorable, and action-oriented.
+* Avoid generic marketing phrases.
+* Focus on user benefits.
+
+Also provide:
+
+* 5 subtitle options (10-15 words each).
+* 5 call-to-action phrases.
+
+Output Format:
+
+Feature Graphic Headlines:
+1.
+2.
+...
+
+Subtitles:
+1.
+2.
+...
+
+CTA Options:
+1.
+2.
+...
+
+Output ONLY the text for a Google Play Feature Graphic. No spoken text before or after. No comments inside or outside text for a Google Play Feature Graphic. Language: [LANGUAGE].
