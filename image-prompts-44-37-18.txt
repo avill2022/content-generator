@@ -1,0 +1,14 @@
+MAIN PROMPT:  
+A mystical, ethereal landscape where a glowing, crystalline sphere floats above a surreal dreamscape, its surface alive with shifting thought-like patterns and golden light. The sphere radiates an ethereal glow, casting soft, diffused light across a vast, floating island of translucent stone and swirling mist. Below, the ground dissolves into a kaleidoscopic blend of deep blues, purples, and iridescent golds, symbolizing the fluidity of reality. The composition features an ultra wide cinematic shot, capturing the horizon line where the sky merges with the island, while the sphere dominates the center frame. Dramatic shadows and volumetric light particles swirl around the sphere, emphasizing its power. The mood is serene yet awe-inspiring, with a mystical atmosphere enhanced by glowing runes etched into the stone and floating geometric shapes that pulse with energy.  
+
+STYLE:  
+Mystical  
+
+ASPECT RATIO:  
+4:5  
+
+NEGATIVE PROMPT:  
+blurry, low quality, text, watermark, distorted anatomy, duplicate objects, extra limbs, oversaturated colors, artifacts, noise, cropped subjects  
+
+WHY IT WORKS:  
+The prompt merges symbolic elements (glowing sphere, shifting patterns) with a mystical, cinematic setting to visually represent the power of thought over reality. The ultra wide shot and ethereal glow create an immersive, otherworldly atmosphere, while the color palette and textures evoke a sense of wonder and spiritual depth, aligning with the theme’s philosophical core.

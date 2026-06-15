@@ -1,3 +1,92 @@
-How can I fix this error Error: 'charmap' codec can't encode character '\U0001f6a8' in position 0: character maps to <undefined>
+analyze @main.py I want to create a smiliar program, but this program must have an extra main tab page call ideas
 
-How can I fix this error Error: 'charmap' codec can't encode character '\U0001f6a8' in position 0: character maps to <undefined>
+analyze the main.py program* and create ides.py
+
+add a new tab with a text area and a button to genereate
+first using the local model selected 
+analyze the description and determinate how many content is possible to create with the information provided
+can be one and max 10
+
+then generate a description for each content
+and save into a json call 
+ideas.json
+this json if exist add the new ideas into the array. the format of this ideas.json will be 
+{
+    [
+        {
+            "name":"name idea",
+            "description":"description idea"
+        },
+        ...
+    ]
+}
+
+show the result in other text area and add two extra buttons
+one call 'Facebook and Image' and other call  'Viral and clipwise'
+when the user uses the fist one 'Facebook and Image' for each idea
+will be generate the facebook-posts and the image-propts and save the result into the same ideas.json
+but adding new parameters one for post description and other for image description.
+so the result ideas.json must look like this
+
+{
+    [
+        {
+            "name":"name idea",
+            "description":"description idea",
+            "post":"description of the post",
+            "image":"image description prompt"
+        },
+        ...
+    ]
+}
+
+---
+analyze @main.py I want to create a smiliar program, but this program must have an extra main tab page call ideas
+
+analyze the main.py program* and create ides.py
+
+add a new tab with a text area and a button to genereate
+first using the local model selected 
+analyze the description and determinate how many content is possible to create with the information provided
+can be one and max 10
+
+then generate a description for each content
+and save into a json call 
+ideas.json
+this json if exist add the new ideas into the array. the format of this ideas.json will be 
+{
+    [
+        {
+            "name":"name idea",
+            "description":"description idea"
+        },
+        ...
+    ]
+}
+
+show the result in other text area and add two extra buttons
+one call 'Facebook and Image' and other call  'Viral and clipwise'
+when the user uses the fist one 'Facebook and Image' for each idea
+will be generate the facebook-posts and the image-propts and save the result into the same ideas.json
+but adding new parameters one for post description and other for image description.
+so the result ideas.json must look like this
+
+{
+    [
+        {
+            "name":"name idea",
+            "description":"description idea",
+            "post":"description of the post",
+            "image":"image description prompt"
+        },
+        ...
+    ]
+}
+
+
+in ideas.py the only file can create is ideas.json
+when facebook-posts, and image-prompts are generated is not necesary to create a .txt file for each one only update ideas.json
+
+add the the tabs 'Facebook and Image' to configurate the generation of posts and images.
+using the ideas.json only generate post, and image if there is not parameter on the item idea
+

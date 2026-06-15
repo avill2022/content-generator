@@ -1,0 +1,14 @@
+MAIN PROMPT:  
+A mystical, ethereal figure standing at the center of a glowing, celestial garden, their hands radiating soft golden light that forms floating orbs of warmth and healing energy. The environment is a serene, otherworldly landscape with bioluminescent flora, cascading waterfalls of liquid light, and ancient stone pillars inscribed with glowing symbols of love. The figure wears flowing, iridescent robes that shimmer with starlight, their face serene and radiant. Ultra wide cinematic shot capturing the vastness of the garden, with depth of field focusing on the figure’s hands and face, while the background blurs into a misty horizon of glowing mountains and constellations. The lighting is an ethereal glow with soft diffused light, volumetric mist, and a subtle golden-hour warmth, creating a mystical, sacred atmosphere. Colors range from warm ambers and soft pinks to cool blues and purples, with textures of translucent fabrics, glowing minerals, and liquid light. Symbolism of love as a transformative force is emphasized through the radiant energy and sacred geometry in the environment.  
+
+STYLE:  
+Mystical  
+
+ASPECT RATIO:  
+4:5  
+
+NEGATIVE PROMPT:  
+blurry, low quality, text, watermark, logo, distorted anatomy, duplicate objects, extra limbs, oversaturated colors, artifacts, noise, cropped subjects  
+
+WHY IT WORKS:  
+The mystical style and ethereal glow visually encapsulate love’s transformative power, while the ultra wide cinematic shot and symbolic elements (radiant energy, sacred geometry) create a sense of wonder and spiritual depth, aligning with the theme’s emotional and philosophical resonance.
