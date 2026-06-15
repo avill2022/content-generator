@@ -67,21 +67,6 @@ def build_ideas_tab(tab):
     result_textbox = ctk.CTkTextbox(tab, font=ctk.CTkFont(size=13))
     result_textbox.pack(fill="both", expand=True, padx=10, pady=(0, 5))
 
-    def load_existing_ideas():
-        try:
-            with open("ideas.json", "r", encoding="utf-8") as f:
-                data = json.load(f)
-            if isinstance(data, list):
-                max_id = 0
-                for idea in data:
-                    if 'id' not in idea:
-                        idea['id'] = max_id + 1
-                    max_id = max(max_id, idea.get('id', 0))
-                return data
-            return []
-        except:
-            return []
-
     def save_ideas(new_ideas):
         existing = load_existing_ideas()
         max_id = 0
@@ -303,6 +288,8 @@ def build_facebook_image_tab(tab):
         try:
             updated_count = 0
             for i, idea in enumerate(ideas):
+                if idea.get("published", False):
+                    continue
                 if 'post' in idea and 'image' in idea:
                     continue
 
@@ -484,7 +471,120 @@ def build_viral_clipwise_tab(tab):
     generate_btn.pack(side="left", fill="x", expand=True)
 
 
-build_ideas_tab(tabview.add("Ideas"))
+def build_ideas_list_tab(tab):
+    scroll_frame = ctk.CTkScrollableFrame(tab)
+    scroll_frame.pack(fill="both", expand=True, padx=10, pady=10)
+
+    def refresh_list():
+        for widget in scroll_frame.winfo_children():
+            widget.destroy()
+        
+        ideas = load_existing_ideas()
+        for idea in ideas:
+            frame = ctk.CTkFrame(scroll_frame)
+            frame.pack(fill="x", pady=5, padx=5)
+
+            published = idea.get("published", False)
+            status_color = "green" if published else "gray"
+            status_text = "✓ Published" if published else "Not published"
+
+            ctk.CTkLabel(frame, text=f"ID {idea.get('id', 'N/A')}: {idea.get('description', '')[:60]}...", 
+                        font=ctk.CTkFont(weight="bold")).pack(anchor="w", padx=10, pady=(10, 5))
+            
+            ctk.CTkLabel(frame, text=status_text, text_color=status_color, font=ctk.CTkFont(size=11)).pack(anchor="w", padx=10)
+
+            def copy_post(idea=idea):
+                text = idea.get("post", "").strip()
+                if text:
+                    root.clipboard_clear()
+                    root.clipboard_append(text)
+
+            def copy_image(idea=idea):
+                text = idea.get("image", "").strip()
+                if text:
+                    root.clipboard_clear()
+                    root.clipboard_append(text)
+
+            def toggle_published(idea=idea):
+                idea["published"] = not idea.get("published", False)
+                save_all_ideas(ideas)
+                refresh_list()
+
+            btn_frame = ctk.CTkFrame(frame, fg_color="transparent")
+            btn_frame.pack(anchor="e", padx=10, pady=(0, 10))
+
+            ctk.CTkButton(btn_frame, text="Copy Post", width=90, command=copy_post).pack(side="left", padx=3)
+            ctk.CTkButton(btn_frame, text="Copy Image", width=90, command=copy_image).pack(side="left", padx=3)
+            
+            btn_color = "green" if not published else "gray"
+            ctk.CTkButton(btn_frame, text="Published", width=80, fg_color=btn_color, command=toggle_published).pack(side="left", padx=3)
+
+    refresh_list()
+
+
+def build_add_idea_tab(tab):
+    ctk.CTkLabel(tab, text="Description", font=ctk.CTkFont(weight="bold")).pack(anchor="w", padx=10, pady=(10, 2))
+    desc_entry = ctk.CTkEntry(tab, font=ctk.CTkFont(size=13))
+    desc_entry.pack(fill="x", padx=10, pady=(0, 10))
+
+    ctk.CTkLabel(tab, text="Facebook Post", font=ctk.CTkFont(weight="bold")).pack(anchor="w", padx=10, pady=(5, 2))
+    post_textbox = ctk.CTkTextbox(tab, height=150, font=ctk.CTkFont(size=12))
+    post_textbox.pack(fill="x", padx=10, pady=(0, 10))
+
+    ctk.CTkLabel(tab, text="Image Prompt", font=ctk.CTkFont(weight="bold")).pack(anchor="w", padx=10, pady=(5, 2))
+    img_textbox = ctk.CTkTextbox(tab, height=200, font=ctk.CTkFont(size=12))
+    img_textbox.pack(fill="x", padx=10, pady=(0, 10))
+
+    def add_idea():
+        desc = desc_entry.get().strip()
+        post = post_textbox.get("0.0", "end-1c").strip()
+        img = img_textbox.get("0.0", "end-1c").strip()
+        
+        if not desc or not post or not img:
+            return
+        
+        ideas = load_existing_ideas()
+        new_id = max([i.get("id", 0) for i in ideas], default=0) + 1
+        new_idea = {
+            "id": new_id,
+            "description": desc,
+            "post": post,
+            "image": img,
+            "published": False
+        }
+        ideas.append(new_idea)
+        save_all_ideas(ideas)
+        
+        desc_entry.delete(0, "end")
+        post_textbox.delete("0.0", "end")
+        img_textbox.delete("0.0", "end")
+
+    ctk.CTkButton(tab, text="Add Idea", command=add_idea, height=40, font=ctk.CTkFont(size=14, weight="bold")).pack(pady=10)
+
+
+def load_existing_ideas():
+    try:
+        with open("ideas.json", "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            max_id = 0
+            for idea in data:
+                if 'id' not in idea:
+                    idea['id'] = max_id + 1
+                max_id = max(max_id, idea.get('id', 0))
+            return data
+        return []
+    except:
+        return []
+
+def save_all_ideas(updated_ideas):
+    with open("ideas.json", "w", encoding="utf-8") as f:
+        json.dump(updated_ideas, f, ensure_ascii=False, indent=4)
+
+
+build_ideas_list_tab(tabview.add("Ideas List"))
+build_add_idea_tab(tabview.add("Add Idea"))
+build_ideas_tab(tabview.add("Generate Ideas"))
 build_facebook_image_tab(tabview.add("Facebook and Image"))
 build_viral_clipwise_tab(tabview.add("Viral and Clipwise"))
 
