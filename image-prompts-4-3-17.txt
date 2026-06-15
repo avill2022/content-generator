@@ -1,0 +1,38 @@
+**MAIN PROMPT**
+
+Imagina un paisaje inmersivo en medio de la turbulencia, donde la Paz Mental y la Paciencia son las únicas constantes. En el centro de la imagen, una figura humana con los ojos cerrados, poseída por una serenidad profunda, se encuentra en equilibrio sobre un precario pedestal de piedra blanca. Alrededor de ella, una tormenta de olas y vientos azules se desbordan con fuerza, mientras que el cielo se convierte en un manto de fuego y nube gris, con rayos iluminando el paisaje como si estuviera a punto de explotar.
+
+La figura está vestida con ropa simple pero elegante, hecha de una tela que parece ser a la vez delgada y robusta, como si fuera hecha de un hilo mágico. Su cabello es largo y negro, caído en rizos alrededor de su rostro, mientras que sus manos están cruzadas sobre su pecho, formando una pose de calma y serenidad.
+
+La cámara se encuentra en una posición ultraancha, enfocada en la figura central, con el pedestal de piedra a un lado y las olas y vientos al otro. El ángulo de visión es amplio, capturando toda la dinámica del paisaje, mientras que el enfoque se encuentra en la figura central, destacando su serenidad y calma.
+
+La iluminación proviene del píxel de la luz dorada del crepúsculo, dándole al paisaje un tono cálido y acogedor. Las sombras son profundas y dramáticas, creando un contraste interesante con la luz suave y cálida.
+
+La composición es dinámica y emotiva, con elementos que invitan al espectador a reflexionar sobre la importancia de la paz mental y la paciencia en momentos de crisis. La imagen es una llamada a la acción, invitándonos a encontrar nuestra propia serenidad en medio del caos.
+
+**STYLE**
+
+Cinético
+
+**ASPECT RATIO**
+
+4:5 (Facebook/Instagram)
+
+**NEGATIVE PROMPT**
+
+*Blurry
+*Low quality
+*Text
+*Watermark
+*Logo
+*Distortión anatomía
+*Duplicación de objetos
+*Extra limbios
+*Colores super saturados
+*Artifacts
+*Negocio
+*Corte de sujetos
+
+**WHY IT WORKS**
+
+Esta imagen es un llamado a la acción, invitiendo al espectador a encontrar su propia paz mental y paciencia en momentos de crisis. La figura central es una representación poderosa de la serenidad y calma, mientras que el paisaje en movimiento crea un contraste interesante con la estabilidad de la figura. La iluminación dorada del crepúsculo agrega un tono cálido y acogedor, invitiendo al espectador a sumergirse en la imagen y reflexionar sobre su propio bienestar emocional.

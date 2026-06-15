@@ -1,0 +1,19 @@
+MAIN PROMPT:
+
+"Aprende a guardar silencio en los momentos de mayores turbulencias: La Paz Mental y la Paciencia son tus mejores aliados durante las crisis. Conquistar estos atributos es parte de tu evolución espiritual."
+
+NEGATIVE PROMPT:
+
+"No debes permitir que los estímulos estresantes y negativos te sumerjan en un mundo de confusión y frustración. En lugar de eso, aprende a encontrar la calma y la reflexión en cualquier situación. La Paz Mental y la Paciencia son tu mejor amigo en tiempos de crisis."
+
+STYLE:
+
+"Cinematic"
+
+ASPECT RATIO:
+
+4:5 (Facebook/Instagram)
+
+WHY IT WORKS:
+
+La forma en que se presentan los conceptos y la historia en el prompt es efectiva para generar emociones positivas y evitar que el espectador se sienta abrumado por la información. La elección del aspecto de 4:5 también crea una atmósfera más intimidante y emotiva, ya que sugiere un espacio más amplio y profundo. Además, la elección del estilo cinemático proporciona una sensación de realismo y dramatismo que se ajusta bien al tema espiritual.

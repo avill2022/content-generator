@@ -1,0 +1,14 @@
+Main Image Prompt:
+Enfoca tu atención en las cosas que más te agradan. A lo que te resistes, persiste. Si te enfocas en lo negativo, lo harás crecer. Si te enfocas en lo positivo, también lo harás crecer. Entonces, ¿qué eliges?
+
+Visual Style: Mystical
+
+Camera Specifications: Ultra wide cinematic shot
+
+Lighting: Golden hour
+
+Quality Enhancements: Highly detailed, professional photography, 8k, HDR, realistic textures, sharp focus, depth, atmospheric perspective.
+
+Negative Prompt: Blurry, low quality, text, watermark, logo, distorted anatomy, duplicate objects, oversaturated colors, artifacts, cropped subjects.
+
+Why it works: The visual concept is compelling because it invites the viewer to focus on their own desires and resistances, while also highlighting the importance of persistence and focus in achieving success. The use of a mystical style adds an air of mystery and intrigue, while the highly detailed quality enhancements create a sense of realism that draws the viewer in.

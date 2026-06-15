@@ -1,0 +1,14 @@
+MAIN PROMPT:
+The Paz Mental and Paciencia are the key to navigating turbulent times. Embrace these virtues on your spiritual journey, and you will find inner peace.
+
+NEGATIVE PROMPT:
+Avoid blurry or low quality images with excessive watermarks, logos, or distorted anatomy.
+
+STYLE:
+Cinematic
+
+ASPECT RATIO:
+4:5 (Facebook/Instagram)
+
+WHY IT WORKS:
+This visual concept is compelling because it combines abstract ideas with cinematic and emotional elements to create a sense of curiosity and emotional impact. The aspect ratio of 4:5 creates a visually appealing image that looks like a frame from a high-budget documentary, film, or award-winning photography project. The shot type of ultra wide cinematic shot emphasizes the importance of the subject matter while maintaining a sense of depth and perspective. The use of golden hour lighting creates a warm and inviting atmosphere that adds to the emotional impact of the image. Overall, this prompt encourages viewers to embrace their inner peace and tranquility, making it a highly engaging and visually appealing visual storytelling element.

@@ -11,10 +11,15 @@ def get_ollama_models():
     try:
         result = subprocess.run(["ollama", "list"], capture_output=True, text=True, timeout=10)
         lines = result.stdout.strip().split("\n")
-        models = [line.split("\t")[0].strip() for line in lines[1:] if line.strip()]
-        return models if models else ["qwen2.5-coder:latest", "gemma3:1b", "gemma3:1b-it-qat", "llama3.2:latest"]
+        models = []
+        for line in lines[1:]:
+            if line.strip():
+                parts = line.split()
+                if parts:
+                    models.append(parts[0])
+        return models if models else []
     except:
-        return ["qwen2.5-coder:latest", "gemma3:1b", "gemma3:1b-it-qat", "llama3.2:latest"]
+        return []
 
 
 root = ctk.CTk()
@@ -26,10 +31,14 @@ top_frame.pack(fill="x", padx=10, pady=(10, 0))
 
 avail_models = get_ollama_models()
 ctk.CTkLabel(top_frame, text="Model", font=ctk.CTkFont(weight="bold")).pack(side="left", padx=(0, 10))
-model_dropdown = ctk.CTkComboBox(top_frame, values=avail_models, width=250)
+if not avail_models:
+    model_dropdown = ctk.CTkComboBox(top_frame, values=["no models"], width=250, state="disabled")
+else:
+    model_dropdown = ctk.CTkComboBox(top_frame, values=avail_models, width=250)
 model_dropdown.pack(side="left")
-default_model = "gemma3:1b-it-qat" if "gemma3:1b-it-qat" in avail_models else avail_models[0]
-model_dropdown.set(default_model)
+if avail_models:
+    default_model = "gemma3:1b-it-qat" if "gemma3:1b-it-qat" in avail_models else avail_models[0]
+    model_dropdown.set(default_model)
 
 tabview = ctk.CTkTabview(root)
 tabview.pack(fill="both", expand=True, padx=10, pady=10)
@@ -96,6 +105,10 @@ def build_smedia_tab(tab):
         if not topic:
             return
         model = model_dropdown.get()
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         audience = audience_dropdown.get()
         tone = tone_dropdown.get()
         length = length_dropdown.get()
@@ -117,7 +130,7 @@ def build_smedia_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"facebook-posts-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"facebook-posts-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -202,6 +215,11 @@ def build_image_tab(tab):
         if not topic:
             return
         model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         style = style_dropdown.get()
         shot = shot_dropdown.get()
         lighting = lighting_dropdown.get()
@@ -222,7 +240,7 @@ def build_image_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"image-prompts-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"image-prompts-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -289,6 +307,11 @@ def build_viral_tab(tab):
         if not topic:
             return
         model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         audience = audience_dropdown.get()
         lang = language_dropdown.get()
 
@@ -307,7 +330,7 @@ def build_viral_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"viral-reels-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"viral-reels-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -380,6 +403,11 @@ def build_clipwise_tab(tab):
         if not script:
             return
         model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         content_type = content_dropdown.get()
         camera = camera_dropdown.get()
 
@@ -398,7 +426,7 @@ def build_clipwise_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"clipwise-videos-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"clipwise-videos-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -459,6 +487,11 @@ def build_store_tab(tab):
         if not app_info:
             return
         model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         lang = language_dropdown.get()
         prompt = template.replace("[PASTE APP DESCRIPTION]", app_info)
         prompt = prompt.replace("[LANGUAGE]", lang)
@@ -473,7 +506,7 @@ def build_store_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"store-listing-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"store-listing-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -544,6 +577,11 @@ def build_feature_tab(tab):
         if not name or not desc:
             return
         model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         lang = language_dropdown.get()
         prompt = template.replace("[APP NAME]", name)
         prompt = prompt.replace("[APP DESCRIPTION]", desc)
@@ -559,7 +597,7 @@ def build_feature_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"feature-graphics-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"feature-graphics-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -630,9 +668,14 @@ def build_screenshots_tab(tab):
         if not name or not desc:
             return
         model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            result_textbox.delete("0.0", "end")
+            result_textbox.insert("0.0", "Error: no models installed")
+            return
         lang = language_dropdown.get()
         prompt = template.replace("[APP NAME]", name)
-        prompt = prompt.replace("[PASTE DESCRIPTION]", desc)
+        prompt = template.replace("[PASTE DESCRIPTION]", desc)
         prompt = prompt.replace("[LANGUAGE]", lang)
 
         generate_btn.configure(state="disabled", text="Generating...")
@@ -645,7 +688,7 @@ def build_screenshots_tab(tab):
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"screenshots-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"screenshots-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(text)
         except Exception as e:
             result_textbox.delete("0.0", "end")
@@ -781,6 +824,15 @@ def build_facebook_and_image_tab(tab):
         if not description:
             return
 
+        model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            fb_result.delete("0.0", "end")
+            fb_result.insert("0.0", "Error: no models installed")
+            img_result.delete("0.0", "end")
+            img_result.insert("0.0", "Error: no models installed")
+            return
+
         fb_prompt = fb_template.replace("[TOPIC]", description)
         fb_prompt = fb_prompt.replace("[AUDIENCE]", fb_audience.get())
         fb_prompt = fb_prompt.replace("[Professional / Friendly / Inspirational / Educational / Humorous]", fb_tone.get())
@@ -791,13 +843,13 @@ def build_facebook_and_image_tab(tab):
         generate_btn.update()
 
         try:
-            fb_resp = chat(model=model_dropdown.get(), messages=[{"role": "user", "content": fb_prompt}])
+            fb_resp = chat(model=model, messages=[{"role": "user", "content": fb_prompt}])
             fb_text = fb_resp["message"]["content"].strip()
             fb_result.delete("0.0", "end")
             fb_result.insert("0.0", fb_text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"facebook-posts-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"facebook-posts-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(fb_text)
         except Exception as e:
             fb_result.delete("0.0", "end")
@@ -811,13 +863,13 @@ def build_facebook_and_image_tab(tab):
         img_prompt += f"\n\nAdditional specifications:\n- Preferred Style: {img_style.get()}\n- Shot Type: {img_shot.get()}\n- Lighting: {img_lighting.get()}\n- Aspect Ratio: {img_ratio.get()}"
 
         try:
-            img_resp = chat(model=model_dropdown.get(), messages=[{"role": "user", "content": img_prompt}])
+            img_resp = chat(model=model, messages=[{"role": "user", "content": img_prompt}])
             img_text = img_resp["message"]["content"].strip()
             img_result.delete("0.0", "end")
             img_result.insert("0.0", img_text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"image-prompts-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"image-prompts-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(img_text)
         except Exception as e:
             img_result.delete("0.0", "end")
@@ -927,6 +979,15 @@ def build_viral_and_clipwise_tab(tab):
         if not description:
             return
 
+        model = model_dropdown.get()
+        print(f"Selected model: {model}")
+        if model not in avail_models:
+            viral_result.delete("0.0", "end")
+            viral_result.insert("0.0", "Error: no models installed")
+            clipwise_result.delete("0.0", "end")
+            clipwise_result.insert("0.0", "Error: no models installed")
+            return
+
         viral_prompt = viral_template.replace("[INSERT TOPIC]", description)
         viral_prompt = viral_prompt.replace("[DESCRIBE AUDIENCE]", viral_audience.get())
         viral_prompt = viral_prompt.replace("[SPANISH OR ENGLISH]", viral_lang.get())
@@ -936,13 +997,13 @@ def build_viral_and_clipwise_tab(tab):
         generate_btn.update()
 
         try:
-            viral_resp = chat(model=model_dropdown.get(), messages=[{"role": "user", "content": viral_prompt}])
+            viral_resp = chat(model=model, messages=[{"role": "user", "content": viral_prompt}])
             viral_text = viral_resp["message"]["content"].strip()
             viral_result.delete("0.0", "end")
             viral_result.insert("0.0", viral_text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"viral-reels-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"viral-reels-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(viral_text)
         except Exception as e:
             viral_result.delete("0.0", "end")
@@ -956,13 +1017,13 @@ def build_viral_and_clipwise_tab(tab):
         clipwise_prompt += f"\n\nAdditional specifications:\n- Content Type: {clipwise_content.get()}\n- Preferred Camera Movement: {clipwise_camera.get()}"
 
         try:
-            clipwise_resp = chat(model=model_dropdown.get(), messages=[{"role": "user", "content": clipwise_prompt}])
+            clipwise_resp = chat(model=model, messages=[{"role": "user", "content": clipwise_prompt}])
             clipwise_text = clipwise_resp["message"]["content"].strip()
             clipwise_result.delete("0.0", "end")
             clipwise_result.insert("0.0", clipwise_text)
             print('\a', end='', flush=True)
             now = datetime.now()
-            with open(f"clipwise-videos-{now.second}-{now.minute}-{now.hour}.txt", "w") as f:
+            with open(f"clipwise-videos-{now.second}-{now.minute}-{now.hour}.txt", "w", encoding="utf-8") as f:
                 f.write(clipwise_text)
         except Exception as e:
             clipwise_result.delete("0.0", "end")
