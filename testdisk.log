@@ -1,0 +1,164 @@
+
+
+Mon Jun 15 15:59:28 2026
+Command line: TestDisk
+
+TestDisk 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Linux, kernel 7.0.0-22-generic (#22-Ubuntu SMP PREEMPT_DYNAMIC Mon May 25 15:54:34 UTC 2026) x86_64
+Compiler: GCC 15.2
+ext2fs lib: 1.47.2, ntfs lib: libntfs-3g, reiserfs lib: none, ewf lib: none, curses lib: ncurses 6.6
+/dev/sda: LBA, HPA, LBA48 support
+/dev/sda: size       468862128 sectors
+/dev/sda: user_max   468862128 sectors
+/dev/sda: native_max 468862128 sectors
+Warning: can't get size for Disk /dev/mapper/control - 0 B - 0 sectors, sector size=512
+Warning: can't get size for Disk /dev/loop19 - 0 B - 0 sectors, sector size=512
+Hard disk list
+Disk /dev/sda - 240 GB / 223 GiB - CHS 29185 255 63, sector size=512 - ADATA SU630, FW:0242
+Disk /dev/sdb - 30 GB / 28 GiB - CHS 29510 64 32, sector size=512 - DataTraveler 3.0
+Disk /dev/loop0 - 1619 MB / 1544 MiB - 3162248 sectors (RO), sector size=512
+Disk /dev/loop1 - 1619 MB / 1544 MiB - 3162248 sectors (RO), sector size=512
+Disk /dev/loop10 - 17 MB / 16 MiB - 33792 sectors (RO), sector size=512
+Disk /dev/loop11 - 635 MB / 606 MiB - 1241248 sectors (RO), sector size=512
+Disk /dev/loop12 - 96 MB / 91 MiB - 187776 sectors (RO), sector size=512
+Disk /dev/loop13 - 414 MB / 394 MiB - 808920 sectors (RO), sector size=512
+Disk /dev/loop14 - 16 MB / 15 MiB - 32128 sectors (RO), sector size=512
+Disk /dev/loop15 - 19 MB / 18 MiB - 38552 sectors (RO), sector size=512
+Disk /dev/loop16 - 19 MB / 18 MiB - 38568 sectors (RO), sector size=512
+Disk /dev/loop17 - 51 MB / 49 MiB - 100888 sectors (RO), sector size=512
+Disk /dev/loop18 - 593 KB / 580 KiB - 1160 sectors (RO), sector size=512
+Disk /dev/loop2 - 4096 B - 8 sectors (RO), sector size=512
+Disk /dev/loop3 - 77 MB / 73 MiB - 151512 sectors (RO), sector size=512
+Disk /dev/loop4 - 20 MB / 19 MiB - 40240 sectors (RO), sector size=512
+Disk /dev/loop5 - 70 MB / 66 MiB - 136816 sectors (RO), sector size=512
+Disk /dev/loop6 - 20 MB / 19 MiB - 40880 sectors (RO), sector size=512
+Disk /dev/loop7 - 70 MB / 66 MiB - 136904 sectors (RO), sector size=512
+Disk /dev/loop8 - 286 MB / 273 MiB - 560536 sectors (RO), sector size=512
+Disk /dev/loop9 - 260 MB / 248 MiB - 508824 sectors (RO), sector size=512
+
+Partition table type (auto): Intel
+Disk /dev/sdb - 30 GB / 28 GiB - DataTraveler 3.0
+Partition table type: Intel
+
+Analyse Disk /dev/sdb - 30 GB / 28 GiB - CHS 29510 64 32
+Geometry from i386 MBR: head=255 sector=63
+BAD_RS LBA=2048 1056
+
+
+test_FAT()
+ 1 * FAT32 LBA                1   0  1 29510  29 32   60435392
+sector_size  0
+cluster_size 0
+reserved     0
+fats         0
+dir_entries  0
+sectors      0
+media        00
+fat_length   0
+secs_track   0
+heads        0
+hidden       0
+total_sect   0
+check_part_i386 failed for partition type 0C
+get_geometry_from_list_part_aux head=64 nbr=1
+get_geometry_from_list_part_aux head=8 nbr=1
+get_geometry_from_list_part_aux head=16 nbr=1
+get_geometry_from_list_part_aux head=32 nbr=1
+get_geometry_from_list_part_aux head=64 nbr=1
+Current partition structure:
+Invalid FAT boot sector
+ 1 * FAT32 LBA                1   0  1 29510  29 32   60435392
+ 1 * FAT32 LBA                1   0  1 29510  29 32   60435392
+
+Warning: Bad starting sector (CHS and LBA don't match)
+
+search_part()
+Disk /dev/sdb - 30 GB / 28 GiB - CHS 29510 64 32
+
+Results
+SIGHUP detected! PhotoRec has been killed.
+SIGHUP detected! PhotoRec has been killed.
+
+
+Mon Jun 15 16:27:18 2026
+Command line: TestDisk
+
+TestDisk 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Linux, kernel 7.0.0-22-generic (#22-Ubuntu SMP PREEMPT_DYNAMIC Mon May 25 15:54:34 UTC 2026) x86_64
+Compiler: GCC 15.2
+ext2fs lib: 1.47.2, ntfs lib: libntfs-3g, reiserfs lib: none, ewf lib: none, curses lib: ncurses 6.6
+/dev/sda: LBA, HPA, LBA48 support
+/dev/sda: size       468862128 sectors
+/dev/sda: user_max   468862128 sectors
+/dev/sda: native_max 468862128 sectors
+Warning: can't get size for Disk /dev/mapper/control - 0 B - 0 sectors, sector size=512
+Warning: can't get size for Disk /dev/loop19 - 0 B - 0 sectors, sector size=512
+Hard disk list
+Disk /dev/sda - 240 GB / 223 GiB - CHS 29185 255 63, sector size=512 - ADATA SU630, FW:0242
+Disk /dev/sdb - 30 GB / 28 GiB - CHS 29510 64 32, sector size=512 - DataTraveler 3.0
+Disk /dev/loop0 - 1619 MB / 1544 MiB - 3162248 sectors (RO), sector size=512
+Disk /dev/loop1 - 1619 MB / 1544 MiB - 3162248 sectors (RO), sector size=512
+Disk /dev/loop10 - 17 MB / 16 MiB - 33792 sectors (RO), sector size=512
+Disk /dev/loop11 - 635 MB / 606 MiB - 1241248 sectors (RO), sector size=512
+Disk /dev/loop12 - 96 MB / 91 MiB - 187776 sectors (RO), sector size=512
+Disk /dev/loop13 - 414 MB / 394 MiB - 808920 sectors (RO), sector size=512
+Disk /dev/loop14 - 16 MB / 15 MiB - 32128 sectors (RO), sector size=512
+Disk /dev/loop15 - 19 MB / 18 MiB - 38552 sectors (RO), sector size=512
+Disk /dev/loop16 - 19 MB / 18 MiB - 38568 sectors (RO), sector size=512
+Disk /dev/loop17 - 51 MB / 49 MiB - 100888 sectors (RO), sector size=512
+Disk /dev/loop18 - 593 KB / 580 KiB - 1160 sectors (RO), sector size=512
+Disk /dev/loop2 - 4096 B - 8 sectors (RO), sector size=512
+Disk /dev/loop3 - 77 MB / 73 MiB - 151512 sectors (RO), sector size=512
+Disk /dev/loop4 - 20 MB / 19 MiB - 40240 sectors (RO), sector size=512
+Disk /dev/loop5 - 70 MB / 66 MiB - 136816 sectors (RO), sector size=512
+Disk /dev/loop6 - 20 MB / 19 MiB - 40880 sectors (RO), sector size=512
+Disk /dev/loop7 - 70 MB / 66 MiB - 136904 sectors (RO), sector size=512
+Disk /dev/loop8 - 286 MB / 273 MiB - 560536 sectors (RO), sector size=512
+Disk /dev/loop9 - 260 MB / 248 MiB - 508824 sectors (RO), sector size=512
+
+Partition table type (auto): Intel
+Disk /dev/sdb - 30 GB / 28 GiB - DataTraveler 3.0
+Partition table type: Intel
+
+Analyse Disk /dev/sdb - 30 GB / 28 GiB - CHS 29510 64 32
+Geometry from i386 MBR: head=255 sector=63
+BAD_RS LBA=2048 1056
+
+
+test_FAT()
+ 1 * FAT32 LBA                1   0  1 29510  29 32   60435392
+sector_size  0
+cluster_size 0
+reserved     0
+fats         0
+dir_entries  0
+sectors      0
+media        00
+fat_length   0
+secs_track   0
+heads        0
+hidden       0
+total_sect   0
+check_part_i386 failed for partition type 0C
+get_geometry_from_list_part_aux head=64 nbr=1
+get_geometry_from_list_part_aux head=8 nbr=1
+get_geometry_from_list_part_aux head=16 nbr=1
+get_geometry_from_list_part_aux head=32 nbr=1
+get_geometry_from_list_part_aux head=64 nbr=1
+Current partition structure:
+Invalid FAT boot sector
+ 1 * FAT32 LBA                1   0  1 29510  29 32   60435392
+ 1 * FAT32 LBA                1   0  1 29510  29 32   60435392
+
+Warning: Bad starting sector (CHS and LBA don't match)
+
+search_part()
+Disk /dev/sdb - 30 GB / 28 GiB - CHS 29510 64 32
+
+Results
+SIGHUP detected! PhotoRec has been killed.
+SIGHUP detected! PhotoRec has been killed.
