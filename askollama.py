@@ -1,44 +1,11 @@
-import subprocess
-import json
-from ollama import chat
+from datetime import datetime
 import customtkinter as ctk
+from ollama_manager import OllamaManager
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
-
-def get_ollama_models():
-    try:
-        result = subprocess.run(["ollama", "list"], capture_output=True, text=True, timeout=10)
-        lines = result.stdout.strip().split("\n")
-        models = []
-        for line in lines[1:]:
-            if line.strip():
-                parts = line.split()
-                if parts:
-                    models.append(parts[0])
-        return models if models else []
-    except:
-        return []
-
-
-def load_responses():
-    try:
-        with open("responses.json", "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data if isinstance(data, list) else []
-    except:
-        return []
-
-
-def save_response(description, response):
-    responses = load_responses()
-    new_id = max([r.get("id", 0) for r in responses], default=0) + 1
-    responses.append({"id": new_id, "description": description, "response": response})
-    with open("responses.json", "w", encoding="utf-8") as f:
-        json.dump(responses, f, ensure_ascii=False, indent=4)
-    return new_id
-
+om = OllamaManager()
 
 root = ctk.CTk()
 root.geometry("800x600")
@@ -47,7 +14,7 @@ root.title("Ask Ollama")
 top_frame = ctk.CTkFrame(root, fg_color="transparent")
 top_frame.pack(fill="x", padx=10, pady=(10, 0))
 
-avail_models = get_ollama_models()
+avail_models = om.get_models()
 ctk.CTkLabel(top_frame, text="Model", font=ctk.CTkFont(weight="bold")).pack(side="left", padx=(0, 10))
 if not avail_models:
     model_dropdown = ctk.CTkComboBox(top_frame, values=["no models"], width=250, state="disabled")
@@ -93,13 +60,10 @@ def ask_ollama():
     ask_btn.update()
 
     try:
-        result = chat(model=model, messages=[{"role": "user", "content": description}])
-        response_text = result["message"]["content"].strip()
-
+        response_text = om.send_request(model, description)
         resp_textbox.delete("0.0", "end")
         resp_textbox.insert("0.0", response_text)
-
-        save_response(description, response_text)
+        om.save_response(description, response_text)
     except Exception as e:
         resp_textbox.delete("0.0", "end")
         resp_textbox.insert("0.0", f"Error: {e}")

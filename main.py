@@ -1,26 +1,11 @@
-import subprocess
 from datetime import datetime
-from ollama import chat
 import customtkinter as ctk
+from ollama_manager import OllamaManager
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
-
-def get_ollama_models():
-    try:
-        result = subprocess.run(["ollama", "list"], capture_output=True, text=True, timeout=10)
-        lines = result.stdout.strip().split("\n")
-        models = []
-        for line in lines[1:]:
-            if line.strip():
-                parts = line.split()
-                if parts:
-                    models.append(parts[0])
-        return models if models else []
-    except:
-        return []
-
+om = OllamaManager()
 
 root = ctk.CTk()
 root.geometry("950x850")
@@ -29,7 +14,7 @@ root.title("Content Generator Suite")
 top_frame = ctk.CTkFrame(root, fg_color="transparent")
 top_frame.pack(fill="x", padx=10, pady=(10, 0))
 
-avail_models = get_ollama_models()
+avail_models = om.get_models()
 ctk.CTkLabel(top_frame, text="Model", font=ctk.CTkFont(weight="bold")).pack(side="left", padx=(0, 10))
 if not avail_models:
     model_dropdown = ctk.CTkComboBox(top_frame, values=["no models"], width=250, state="disabled")
@@ -124,8 +109,7 @@ def build_smedia_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -234,8 +218,7 @@ def build_image_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -324,8 +307,7 @@ def build_viral_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -420,8 +402,7 @@ def build_clipwise_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -500,8 +481,7 @@ def build_store_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -591,8 +571,7 @@ def build_feature_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -682,8 +661,7 @@ def build_screenshots_tab(tab):
         generate_btn.update()
 
         try:
-            response = chat(model=model, messages=[{"role": "user", "content": prompt}])
-            text = response["message"]["content"].strip()
+            text = om.send_request(model, prompt)
             result_textbox.delete("0.0", "end")
             result_textbox.insert("0.0", text)
             print('\a', end='', flush=True)
@@ -843,8 +821,7 @@ def build_facebook_and_image_tab(tab):
         generate_btn.update()
 
         try:
-            fb_resp = chat(model=model, messages=[{"role": "user", "content": fb_prompt}])
-            fb_text = fb_resp["message"]["content"].strip()
+            fb_text = om.send_request(model, fb_prompt)
             fb_result.delete("0.0", "end")
             fb_result.insert("0.0", fb_text)
             print('\a', end='', flush=True)
@@ -863,8 +840,7 @@ def build_facebook_and_image_tab(tab):
         img_prompt += f"\n\nAdditional specifications:\n- Preferred Style: {img_style.get()}\n- Shot Type: {img_shot.get()}\n- Lighting: {img_lighting.get()}\n- Aspect Ratio: {img_ratio.get()}"
 
         try:
-            img_resp = chat(model=model, messages=[{"role": "user", "content": img_prompt}])
-            img_text = img_resp["message"]["content"].strip()
+            img_text = om.send_request(model, img_prompt)
             img_result.delete("0.0", "end")
             img_result.insert("0.0", img_text)
             print('\a', end='', flush=True)
@@ -884,7 +860,6 @@ def build_facebook_and_image_tab(tab):
     generate_btn.pack(side="left", fill="x", expand=True)
 
 
-build_facebook_and_image_tab(tabview.add("Facebook and Image"))
 def build_viral_and_clipwise_tab(tab):
     with open("viralReelGenerator.gen") as f:
         viral_template = f.read()
@@ -997,8 +972,7 @@ def build_viral_and_clipwise_tab(tab):
         generate_btn.update()
 
         try:
-            viral_resp = chat(model=model, messages=[{"role": "user", "content": viral_prompt}])
-            viral_text = viral_resp["message"]["content"].strip()
+            viral_text = om.send_request(model, viral_prompt)
             viral_result.delete("0.0", "end")
             viral_result.insert("0.0", viral_text)
             print('\a', end='', flush=True)
@@ -1017,8 +991,7 @@ def build_viral_and_clipwise_tab(tab):
         clipwise_prompt += f"\n\nAdditional specifications:\n- Content Type: {clipwise_content.get()}\n- Preferred Camera Movement: {clipwise_camera.get()}"
 
         try:
-            clipwise_resp = chat(model=model, messages=[{"role": "user", "content": clipwise_prompt}])
-            clipwise_text = clipwise_resp["message"]["content"].strip()
+            clipwise_text = om.send_request(model, clipwise_prompt)
             clipwise_result.delete("0.0", "end")
             clipwise_result.insert("0.0", clipwise_text)
             print('\a', end='', flush=True)
@@ -1038,6 +1011,11 @@ def build_viral_and_clipwise_tab(tab):
     generate_btn.pack(side="left", fill="x", expand=True)
 
 
+build_smedia_tab(tabview.add("Social Media"))
+build_image_tab(tabview.add("Image Prompts"))
+build_viral_tab(tabview.add("Viral Reels"))
+build_clipwise_tab(tabview.add("Clipwise"))
+build_facebook_and_image_tab(tabview.add("Facebook and Image"))
 build_viral_and_clipwise_tab(tabview.add("Viral and Clipwise"))
 build_store_tab(tabview.add("Store Listing"))
 build_feature_tab(tabview.add("Feature Graphics"))
